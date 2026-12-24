@@ -1,93 +1,36 @@
-Okay this is such an important question. Sometimes there might be possibilities of duplicates. For example it might be a name of a subsidiary which belongs to a parent company but that subsidiary might be sold to some other company as well later. If we just consider, "Okay this would be the parent," then obviously it will be wrong.
+GPT, don't get this way too complicated. I know there are complicated cases, edge cases. I have them. Instead of just building everything up before the build, let me tell you one simple thing: the more and more cases, it is going to maybe even be hard for us to make the logic. I'm pretty much not sure but case by case. With testing with the actual build, it can be improvised a lot. I feel that is the way as well. That is the most possible way so we'll proceed with the build.
 
-In this case how did we verify that? It says Blackbox Mission Critical Services. Before doing any sort of further research on the internet, it is good to look at what our internal data has, basically the portfolio which is acquired by another portfolio in this case. Again that acquirer got acquired by Backbox International in 2014 and we can make a query to the Metabase or somewhere about the acquiring company. If we do that then we'll get this information. This piece of information will be really helpful.
+What I want is: I already have a few automations in place. I will feed those data and knowledge to you here for your better understanding. Your job is to understand the connection, use the knowledge, and build the orchestra for our AI workflow.
 
-Now we have pieces of information, which are Blackbox Mission Critical Services and SCAU, and again the name itself is saying that this company belongs to that.
-1. Critical point.
-2. We can always check the memorandum of association or annual accounts of this company, the end of the company, the top-line company. There as well it will be mentioned on the last page, mostly who is the ultimate controlling party. In that case as well we can find it. If you want more accurate sources we will go for their annual accounts. It is a public company. We will go for their annual accounts and try to see whether it is mentioned as a subsidiary or not. Sometimes we do give double-quoted searches for this and will try to find how it has been linked to it but in this case it is very much a straightforward one so we took this.
-3. Importantly how we have actually selected these two things: while we are looking up the acquirer company, we got to know that that acquirer company got acquired by Backbox. The company is tagged over there on that date. We can take that form ID from there as well. Or if, for example, that is only in a press release available and we found it only through web research, the acquirer's acquirer is not mentioned in our database. Say, for example, the deal is not updated yet. Sometimes there are some possibilities. In that case what we will do is go into the CRM and try to find the company by inputting its name. Sometimes we get the exact match, sometimes we get the groups, and sometimes we get what we say. Their prior name might be added or lots and lots. Sometimes there might be multiple search results, like one with, for example, if it is a London bank and it has private equity, and another type as bank, another type as asset manager, and another type as custodian. In this case how we will choose is only done by the analyst as of now. It is also doable but as for the build don't make it overcomplicated. Stick just with this one and we'll decide these things about how to exactly find the company later from the database.
+Basically what I want is: we are going to create lots and lots of agents and assign them specific tasks. It has been watched by a main agent. This was my proposal. You can share your opinion on this or if you do something wrong or you want to change something up as well, it's totally fine. This is my plan: we are going to use a main agent and deploy lots of subagents. I have a few lists of what are not agents to be implemented and how it should be. I will share the mind map connections with you as well sir, for your reference.
 
-By the name itself we can tell that, in this case, Bagbog Mission must be a subsidiary of Bagbog International PLC but need not necessarily be one. How can we verify that? This can be simply, very simply, done by referring to the annual accounts, the snip, and the actual PDF I have attached over here. Along with that we can do some more research, like connecting the data points and secondary research as well, and we can verify this. That would be the answer. And yes, say, for example, in our database primarily we only capture the actual company. Microsoft may have lots and lots of subsidiaries registered across the globe but that doesn't mean we have to capture all those legal names to show it over there. If we are saying Microsoft Offshore One Limited as the shareholder, ultimately it is Microsoft. In Princeton Pro showing Microsoft Offshore One doesn't make any sense. If we just show Microsoft then it makes more sense.
+Along with that, the previous build, like Germany, now has the capability of using the JSON file, which I put in a local folder. What it does is it goes and reads the data from the prior added captables, all the data connected to the PC, and then prepares the captable itself.
 
-That is why, to keep things simple, we started only capturing the actual companies, actual investors, and not the vehicles. These legal entities are sort of for an investment tunnel setup or something. That is the reason.
+The UK build, though, doesn't have this. The UK build currently doesn't have the capability to go to the second line of the company, do the research, and then, what has happened, this capability as well, it won't have. What it has is how to extract what null data issues will come up, how to handle them, and how to treat them. You ask, for example, "There are different nominees for the same share class. Why shouldn't it be treated as different shares?" All these things, or how to handle the investor name mismatch, a slight mismatch, and how to handle them. Every single logic is in that build so we can use that one as well.
 
-One more reason is that since we already have it in our database, we were not creating it. It has been created as a black box and we have connected all these dots and found out that there is no need to create black box mission-critical services as a separate legal entity (because it wouldn't make any sense). 
+Right now this is the plan. I will feed all the files which are very much necessary for this build. Right now what I want is how we are going to do this build for testing and how the data is going to be input. Either we can go for a bulk input method as well or since it is for testing we'll go one by one. For example we can go with the firm ID or the firm name, just like that.
 
+Whenever we get a ticket and all the things associated with the ticket, we will think about the input of that particular company. Sometimes it might be really hard without APIs. Since we are using MetaBase just as a query, it might become really really hard sometimes as well to do this but I'm pretty much sure we can do it.
 
-2. To answer this question this is something that evolved with the process. We started only capturing captibles, whichever have updates in the UK jurisdiction. This is specifically for the UK, I am telling you. For other jurisdictions it is the same but slightly differs.
-
-For the UK what we did is, whenever there is a shareholder update, they file a list of shareholders, CA 01, with updates. They are also obligated to mandatorily file CS 01 even if there are no updates as well. For those cases what they will do is file that particular CS 01, saying "no shareholder list" or "no change in shareholders" or something like that, and file it.
-
-Initially when the process started, we were not at all capturing these. Later what we did was to show it in the pro: actually we are timely and we are capturing timely data. We started tagging that. For example if 2017 has no updates, we'll download the 2017 filing and we'll tag and create a 2017-dated cap table, whatever date is mentioned in that filing. We kind of clone this data from whichever is latest. In this case it is 2016 to 2017 and we make it capturable by tagging 3 filings.
-
-What are those filings?
-- First line of company of 2016
-- Second line of company
-- The final line of company, which is the top co company having the actual shareholder list
-- The third one, which has no updates
+This agentic architecture has to have two very important things:
+1. The knowledge on how to do research, how to handle cases, how to handle each case, and all this knowledge. One has the knowledge source.
 
 
-We will tag it and will prepare the capturable. That is why the 2024 and 2025 exist. It has 3 filings tagged to it.
+Whenever there is some discrepancy or something, the agent is not able able to process it. It has to come, ask this agent, or refer to the only source and proceed with the bill.
 
-The reason is this: if you ask why not 2017 and 2019 and all have been tagged, this new update has been implemented in late 2024 and early 2025. That is the reason we only captured this.
+This was the actual plan and I'm pretty much not sure how to make this happen. That is where I need your help, ideas, and suggestions: which platform to use and what method we are going to use. Either Rock AI Canva agent or Rock AI, like an ADK agent. Or, if, for example, for testing we decide that ADK is a really good way to go with, then later, if you want to push it to the team, we can think about taking it completely online, something like that as well. Do think about the long term a little bit as well and make the build accordingly.
 
-Hope I was clear with this. If you have any questions on this, do ask. 
+Right now all the things in my OneDrive are very fragmented. If you see, there's an ad hoc folder, an ad hoc project folder I have. In that there is a lot of testing and a few confirmed cases were there. I have German validations under that, agent-related Python scripts, and a lot more is there. For the same captible, just a different jurisdiction, mostly the same logic on research and things, this much fragmentation makes things even harder for us to think, arrange, and then take some actions towards it. We have to think about that and align it in a proper way as well.
 
-3. Those, when we checked, even though they were mentioned as "with updates," as you can see from the snippet, it has three pages. Sometimes three pages as well do have a shareholder list but in this case they were blank. Sometimes this as well happens in the UK. They say it is "with updates" and there won't be any information available inside.
+What we can do is I will send you some script. You have to build a Python script and read all the documents. All means not what is inside the data but rather the metadata: when it is created, when it is last updated, maybe the file name, because I have a lot of duplicates as well. The latest one might be the one which actually works. Lots of files.
 
-In that case when we check, say, for example, if I was checking on 2024 to prepare the cap table, they say 2019 has an update. When I clicked it, no data inside. I went to 2017 with updates. It also said that has been "no information." I went to the next one, which is 2016. There I found it.
+File type, file name, and these sorts of metadata we'll collect and then we'll filter out others. Once we identify what the necessary queries we were looking for are, then we write a script to make one copy to a new folder. We'll use the base folder for whatever queries we want to do. The current things as well work from that particular folder and the rest of everything as well can be operated. Whatever I build, whatever I am currently using, I will be able to access and use the same sort of a command, a PowerShell command, to run it.
 
-I hope I answered this question. If you have any doubt ask on this as well. 
+Also it will be really easy for us to just connect to that folder and then use it for further research or for more testing. It will become a really really good aligned way of structure.
 
-
-4. These rules have already been updated completely. Everything, in and out of preparing the cap table (how to handle, which one to consider or not), has been entirely updated in the UK as well and in Germany as well. The rule is the same for most of the jurisdictions. Some places may differ but not this one.
-
-If we go and do the detailing again and again, it will become a sort of messed-up case. The reason is that one may say a little bit differently and our logic may say a little bit differently. That little bit of difference will affect the build, which I really don't want.
-
-We have Captable UK, Captable something script as well, and German Captable script as well. We have those very well. The rules are defined and we have an .md file in case any fallback wants to go through the AI route. In that as well we have prompts and how to handle those things so it is well handled. I really don't want to go into too much detail about the things which we already finalised and file naming. 
-
-6. Yes it has to be saved under the same name but one thing we will change over there is the date. It will remain the same as of the registry and the registry number. Lastly we'll add the registry number_UK for UK-specific filings, which has also been included in the logic. We will capture that and update it to our Cura 
-
-5. 
-Basically there is no such linkage of the deal to a captible. That is very much German-specific and we have dropped that plan right now as well. No captible will be there. There is no such link as well. It just mentions the deal ID and we are dropping it off as well. The UK from the start of the project: this is not a process so it shouldn't be considered. This need not be worried about 
-
-
-7. Yes you are correct. We can say that but ultimately let's do one thing. We can put cases as something like case type:
-- type 1
-- type 2
-- type 3
-- final type has this acquirer got acquired, something like that
-
-
-If we want to go into too much detail, midco cases, and sometimes what happens in midco cases as well in a holdco company, it will be, again, a redirect to some other midco (because the PE companies who previously invested in this portfolio have taken exit and there is a new PE company that has taken control of this portfolio). In that case what happens is, from the topco, again, it redirects to some other midco companies and it goes. 
-
-8. Okay this is something really, really important. We will be considering only the sources, primary sources. Say, for example, a news article saying that the acquirer got acquired. The portfolio name: sometimes the chances are they will mention it over there. If not, as well, I want that link first, the primary source, and we can look into the annual account.
-
-This is the most primary source and something which we can have access to. Instead of doing more and more research just to find the connection, we will be able to, what I would say, look into what we actually have.
-
-The annual accounts, you can check two:
-1. The latest one. Say, for example, this is 2026. We can check the 2026 if it's available and you can check who the ultimate control is or whether there is any mention of this acquisition and the date, the time frame when it actually happened. Say, for example, the first deal, the actual deal, happened in 2011. Check the 2011 one.
-2. This CSC's width of updates in 2014. The obvious one is 2014 only, 2014, 2015 only. Check 2014 and 2015 based on the date. Sometimes the update may be reflected in the next year if the filing is filed prior to this acquisition or this transaction in case. These are the documents which need to be checked and I will share those documents as an example here. You can go through it and you can uncover a lot more details from it.
-3. It comes to the third thing. Say, for example, by internal sources you are not able to find any clue. Then what you will do is you go and do research. I want to add one specific thing to you: when it comes to web research it is not just about giving some keyword logic. Say, for example, portfolio name plus acquirer name, portfolio name plus whatever mentioned in the CS name. It is not such that. You have to connect the dots. The first result will tell about the transaction: your portfolio plus the acquirer name, when the transaction happened, and how it happened. In the next one if we put the portfolio name and what has been mentioned in the topco company, it will give the search result. If there is a connection between those two, it will directly give it. If not it won't give it. In this case we have these two:1. Has something.
-2. Doesn't have anything.
-
-
-We'll apply the third logic: Is there any connection between the acquirer and this company? Sometimes the acquirer may have a different name, a subsidiary, or hold shares through their sister company. These sorts of things can happen. What we will do in this case is put the topco company that is mentioned in the CES and the acquirer name. In this case we got to know that the acquirer got acquired when we searched about this.
-
-This is how we connect the dots. Sometimes for extra verification we can do: Who is the CEO at that time in that acquired company, the portfolio acquirer, not the acquirer's acquirer, the portfolio acquirer? When we checked it is the person and he is also mentioned in the person with significant control as well. Sometimes the title matches but mostly it will be just director so that wouldn't be a problem. If the person is mentioned over there, well and good.
-
-Sometimes names like David are mentioned as Dave on the web and actual exact correct name David will be in the registry, which doesn't mean the person is different. For these sorts of things we heavily rely on intelligence and that is where the AI comes in. The research part which we are doing is not just what we can say: one step, next step, next step. It is a sort of connection.
-
-One search: we got some result, we'll have it. Second search: we get some result, we'll have it. From these, in each research, we will try to connect the dots, make some connection, and route our research that way to prepare captibles, in this build as well, our primary focus should be on the research part. The reason is that all the logics of captibles, how to handle share classes, how to handle name mismatches, and every single detail are in the build. The only part which is missing is the research and the research knowledge.
-
-That is what we are building now, and exactly telling a human how he does the research is what exactly we are doing. This research will be the same for all the jurisdictions. This methodology won't change, which is all about finding the connection, finding the link between the portfolio company (means like this, whatever is mentioned in the deal) and the CS, and finding the right investors. Once this research part has been solid (meaning all the logic of how to do research, how to actually find it, what all sources to check, what all data points to check, and connecting these data points). And when it comes to research, the way the databases are connected in the HTML is just like what I showed you as an example. Similarly we'll try to find using the knowledge to do the research. The sort of knowledge is what we are building for our agent to do it.
-
-It is not just, "Okay, this keyboard plus this keyboard, this keyword plus this keyword combination." No, it is the knowledge of sense, of understanding the things associated with the portfolio, with the investors, and which data we have. It then goes and finds the relevant sources, whichever have been available on the web, and tries to connect it to find the actual relationship, which is not captured in our database.
-
-Say, for example, if in this case the acquirer's acquisition is not captured, these sorts of connections we have to find cannot be found only by writing more and more Python logic. Actual intelligence, that's what matters sir, and these are some of, I would say, edge cases. Not so much of an edge but sort of an edge case. The reason is that they are primarily for captibles preparing.
-
-In the case of acquisitions it has been redirecting to multiple companies. Instead of just marking them as holding companies, we have to do the actual research and find it. For new companies where there has been no such data point except the company name and a few details of the founders and things, there won't be much information.
-
-If not we won't be working with those profiles. Deals we will be having but apart from that we won't be having the previous capturable data and all. In these sorts of cases we need to do the research to get the data. That is what actually we are doing here.
-
-Let me know if you want further details on this. 
+This was a plan and do let me know if you have further questions. Do drop everything, whatever we have discussed earlier. I know we are looking at building the knowledge but do build it with the agent. That is what I am actually trying to say. Since we already debugged lots and lots of data issues and how to handle cases, now we are into the research phase.
+1. We'll make the build, at least a small one.
+2. We'll test these cases with it.
+3. We'll see how the output comes.
+4. We'll train the AI or improve the model, something like that.
+ 
